@@ -1,52 +1,255 @@
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Business Hub</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="app">
-    <header>
-      <div class="logo">BH</div>
-      <div>
-        <h1>Business Hub</h1>
-        <p>Платформа для клиентов и владельцев</p>
-      </div>
-    </header>
+* { box-sizing: border-box; }
 
-    <section class="welcome">
-      <span class="tag">ВАШ ЦИФРОВОЙ ПОМОЩНИК</span>
-      <h2 id="greeting">Добро пожаловать!</h2>
-      <p>Здесь вы сможете знакомиться с нашими услугами и управлять своими возможностями.</p>
-    </section>
+:root {
+  color-scheme: dark;
+  --bg: #10131b;
+  --panel: #191f2b;
+  --panel2: #222a39;
+  --text: #f5f7fb;
+  --muted: #9ca8ba;
+  --accent: #7c8cff;
+  --line: #30394a;
+}
 
-    <section class="menu">
-      <h3>Главное меню</h3>
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(ellipse at top, #202943 0, #10131b 48%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
-      <button onclick="showInfo('services')">
-        <span>Наши услуги</span><span>→</span>
-      </button>
+button, input { font: inherit; }
+button { cursor: pointer; }
 
-      <button onclick="showInfo('business')">
-        <span>Стать владельцем бизнеса</span><span>→</span>
-      </button>
+.app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: auto;
+  padding: calc(20px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
 
-      <button onclick="showInfo('profile')">
-        <span>Мой профиль</span><span>→</span>
-      </button>
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 0 28px;
+}
 
-      <div id="info" class="info">
-        Выберите раздел меню.
-      </div>
-    </section>
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
 
-    <footer>Business Hub · 2026</footer>
-  </main>
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #8290ff, #5868d9);
+  font-weight: 900;
+  box-shadow: 0 7px 22px #58693755;
+}
 
-  <script src="app.js"></script>
-</body>
-</html>
+.owner-button {
+  border: 1px solid #6676e7;
+  background: #252e4a;
+  color: #dce1ff;
+  border-radius: 13px;
+  padding: 10px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.13;
+  margin: 0 0 10px;
+  letter-spacing: -.7px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 25px;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #252f4a, #1b2231);
+  border: 1px solid #3b4968;
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  color: #aebaff;
+  letter-spacing: 1.3px;
+  font-weight: 800;
+}
+
+.welcome p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+
+.content {
+  flex: 1;
+  min-height: 190px;
+  background: #171d28;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 19px;
+  margin-bottom: 18px;
+}
+
+.content h2 {
+  font-size: 18px;
+  margin: 0 0 9px;
+}
+
+.content p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.empty-note {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bottom-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding: 9px;
+  background: #171d28;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 12px 35px #0005;
+}
+
+.nav-button {
+  border: 0;
+  border-radius: 14px;
+  padding: 13px 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nav-button.active {
+  background: #2c3654;
+  color: #fff;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #05070bcc;
+  backdrop-filter: blur(7px);
+}
+
+.hidden { display: none; }
+
+.modal {
+  width: 100%;
+  max-width: 390px;
+  position: relative;
+  padding: 25px;
+  border: 1px solid #3b4968;
+  border-radius: 23px;
+  background: #1a2130;
+  box-shadow: 0 25px 80px #0009;
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 27px;
+}
+
+.modal-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #2c3654;
+  color: #dce1ff;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.modal h2 { margin: 0 0 8px; font-size: 21px; }
+
+.modal p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.modal input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #101620;
+  color: var(--text);
+  outline: none;
+}
+
+.modal input:focus { border-color: var(--accent); }
+
+.primary-button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 13px;
+  background: #6878ef;
+  color: white;
+  font-weight: 750;
+}
+
+.modal .hint { font-size: 11px; margin: 12px 0 0; }
+
+@media (min-width: 600px) {
+  body { padding: 22px 0; }
+  .app {
+    min-height: calc(100vh - 44px);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: #111620;
+  }
+}
