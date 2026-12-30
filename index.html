@@ -1,51 +1,51 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
   <title>Business Hub</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <main class="app">
-    <header>
-      <div class="logo">BH</div>
-      <div>
-        <h1>Business Hub</h1>
-        <p>Платформа для клиентов и владельцев</p>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">B</div>
+        <span>BUSINESS HUB</span>
       </div>
+      <button class="owner-button" id="ownerButton">⌑ Код владельца</button>
     </header>
 
+    <h1>Добро пожаловать!</h1>
+    <p class="subtitle">Всё необходимое для клиентов и будущих владельцев — в одном месте.</p>
+
     <section class="welcome">
-      <span class="tag">ВАШ ЦИФРОВОЙ ПОМОЩНИК</span>
-      <h2 id="greeting">Добро пожаловать!</h2>
-      <p>Здесь вы сможете знакомиться с нашими услугами и управлять своими возможностями.</p>
+      <div class="eyebrow">BUSINESS HUB</div>
+      <p>Вы теперь наш клиент, пожалуйста, ознакомьтесь с меню.</p>
     </section>
 
-    <section class="menu">
-      <h3>Главное меню</h3>
+    <section class="content" id="content"></section>
 
-      <button onclick="showInfo('services')">
-        <span>Наши услуги</span><span>→</span>
-      </button>
-
-      <button onclick="showInfo('business')">
-        <span>Стать владельцем бизнеса</span><span>→</span>
-      </button>
-
-      <button onclick="showInfo('profile')">
-        <span>Мой профиль</span><span>→</span>
-      </button>
-
-      <div id="info" class="info">
-        Выберите раздел меню.
-      </div>
-    </section>
-
-    <footer>Business Hub · 2026</footer>
+    <nav class="bottom-nav">
+      <button class="nav-button active" data-page="vacancies">▣ Вакансии</button>
+      <button class="nav-button" data-page="menu">☰ Меню</button>
+    </nav>
   </main>
+
+  <div class="modal-backdrop hidden" id="ownerModal">
+    <section class="modal">
+      <button class="close-button" id="closeModal">×</button>
+      <div class="modal-icon">⌑</div>
+      <h2>Код владельца</h2>
+      <p>Введите код владельца, чтобы перейти к управлению бизнесом.</p>
+      <input id="ownerCode" type="password" placeholder="Введите код">
+      <button class="primary-button" id="submitCode">Продолжить</button>
+      <p class="hint" id="codeHint">Проверка кода пока не подключена.</p>
+    </section>
+  </div>
 
   <script src="app.js"></script>
 </body>
