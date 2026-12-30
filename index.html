@@ -1,38 +1,52 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111827" />
-  <title>Моё приложение</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Hub</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
-    <header class="top">
-      <div class="logo">M</div>
+    <header>
+      <div class="logo">BH</div>
       <div>
-        <p class="eyebrow">TELEGRAM MINI APP</p>
-        <h1>Моё приложение</h1>
+        <h1>Business Hub</h1>
+        <p>Платформа для клиентов и владельцев</p>
       </div>
     </header>
 
     <section class="welcome">
-      <p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</p>
-      <h2 id="greeting">Привет!</h2>
-      <p class="muted">Это стартовая версия Mini App. Позже добавим функции твоего проекта.</p>
+      <span class="tag">ВАШ ЦИФРОВОЙ ПОМОЩНИК</span>
+      <h2 id="greeting">Добро пожаловать!</h2>
+      <p>Здесь вы сможете знакомиться с нашими услугами и управлять своими возможностями.</p>
     </section>
 
-    <section class="panel">
-      <h3>Статус приложения</h3>
-      <div class="status"><span class="dot"></span><span id="status">Интерфейс загружен</span></div>
-      <button id="mainButton" type="button">Проверить Mini App</button>
-      <p class="hint" id="result">Нажми кнопку для проверки.</p>
+    <section class="menu">
+      <h3>Главное меню</h3>
+
+      <button onclick="showInfo('services')">
+        <span>Наши услуги</span><span>→</span>
+      </button>
+
+      <button onclick="showInfo('business')">
+        <span>Стать владельцем бизнеса</span><span>→</span>
+      </button>
+
+      <button onclick="showInfo('profile')">
+        <span>Мой профиль</span><span>→</span>
+      </button>
+
+      <div id="info" class="info">
+        Выберите раздел меню.
+      </div>
     </section>
 
-    <p class="footer">Стартовый интерфейс для Telegram Mini App.</p>
+    <footer>Business Hub · 2026</footer>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
