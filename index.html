@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Моё приложение</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="logo">M</div>
+      <div>
+        <p class="eyebrow">TELEGRAM MINI APP</p>
+        <h1>Моё приложение</h1>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</p>
+      <h2 id="greeting">Привет!</h2>
+      <p class="muted">Это стартовая версия Mini App. Позже добавим функции твоего проекта.</p>
+    </section>
+
+    <section class="panel">
+      <h3>Статус приложения</h3>
+      <div class="status"><span class="dot"></span><span id="status">Интерфейс загружен</span></div>
+      <button id="mainButton" type="button">Проверить Mini App</button>
+      <p class="hint" id="result">Нажми кнопку для проверки.</p>
+    </section>
+
+    <p class="footer">Стартовый интерфейс для Telegram Mini App.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
