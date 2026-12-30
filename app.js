@@ -1,19 +1,52 @@
-const tg = window.Telegram?.WebApp;
 
-if (tg) {
-  tg.ready();
-  tg.expand();
-  const user = tg.initDataUnsafe?.user;
-  if (user?.first_name) {
-    document.getElementById("greeting").textContent = `Привет, ${user.first_name}!`;
-  }
-}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Hub</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="logo">BH</div>
+      <div>
+        <h1>Business Hub</h1>
+        <p>Платформа для клиентов и владельцев</p>
+      </div>
+    </header>
 
-document.getElementById("mainButton").addEventListener("click", () => {
-  const message = tg
-    ? "Mini App открыто внутри Telegram. Связь с Telegram WebApp API работает."
-    : "Сейчас страница открыта в обычном браузере. После публикации открой её через Telegram-бота.";
-  document.getElementById("result").textContent = message;
-  document.getElementById("status").textContent = "Проверка выполнена";
-  if (tg) tg.HapticFeedback?.impactOccurred("light");
-});
+    <section class="welcome">
+      <span class="tag">ВАШ ЦИФРОВОЙ ПОМОЩНИК</span>
+      <h2 id="greeting">Добро пожаловать!</h2>
+      <p>Здесь вы сможете знакомиться с нашими услугами и управлять своими возможностями.</p>
+    </section>
+
+    <section class="menu">
+      <h3>Главное меню</h3>
+
+      <button onclick="showInfo('services')">
+        <span>Наши услуги</span><span>→</span>
+      </button>
+
+      <button onclick="showInfo('business')">
+        <span>Стать владельцем бизнеса</span><span>→</span>
+      </button>
+
+      <button onclick="showInfo('profile')">
+        <span>Мой профиль</span><span>→</span>
+      </button>
+
+      <div id="info" class="info">
+        Выберите раздел меню.
+      </div>
+    </section>
+
+    <footer>Business Hub · 2026</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
