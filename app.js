@@ -1,52 +1,63 @@
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Business Hub</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="app">
-    <header>
-      <div class="logo">BH</div>
-      <div>
-        <h1>Business Hub</h1>
-        <p>Платформа для клиентов и владельцев</p>
+const tg = window.Telegram && window.Telegram.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+const content = document.getElementById('content');
+const navButtons = document.querySelectorAll('.nav-button');
+const ownerModal = document.getElementById('ownerModal');
+
+function renderPage(page) {
+  navButtons.forEach(button => {
+    button.classList.toggle('active', button.dataset.page === page);
+  });
+
+  if (page === 'vacancies') {
+    content.innerHTML = `
+      <h2>Вакансии</h2>
+      <p>Здесь будут появляться актуальные предложения о работе.</p>
+      <div class="empty-note">
+        Пока вакансии не добавлены. Когда подключим управление, их можно будет публиковать здесь.
       </div>
-    </header>
-
-    <section class="welcome">
-      <span class="tag">ВАШ ЦИФРОВОЙ ПОМОЩНИК</span>
-      <h2 id="greeting">Добро пожаловать!</h2>
-      <p>Здесь вы сможете знакомиться с нашими услугами и управлять своими возможностями.</p>
-    </section>
-
-    <section class="menu">
-      <h3>Главное меню</h3>
-
-      <button onclick="showInfo('services')">
-        <span>Наши услуги</span><span>→</span>
-      </button>
-
-      <button onclick="showInfo('business')">
-        <span>Стать владельцем бизнеса</span><span>→</span>
-      </button>
-
-      <button onclick="showInfo('profile')">
-        <span>Мой профиль</span><span>→</span>
-      </button>
-
-      <div id="info" class="info">
-        Выберите раздел меню.
+    `;
+  } else {
+    content.innerHTML = `
+      <h2>Меню</h2>
+      <p>Выберите интересующий раздел Business Hub.</p>
+      <div class="empty-note">
+        Здесь будут размещены услуги, предложения и полезная информация.
       </div>
-    </section>
+    `;
+  }
+}
 
-    <footer>Business Hub · 2026</footer>
-  </main>
+navButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    renderPage(button.dataset.page);
+  });
+});
 
-  <script src="app.js"></script>
-</body>
-</html>
+document.getElementById('ownerButton').addEventListener('click', () => {
+  ownerModal.classList.remove('hidden');
+  document.getElementById('ownerCode').focus();
+});
+
+document.getElementById('closeModal').addEventListener('click', () => {
+  ownerModal.classList.add('hidden');
+});
+
+ownerModal.addEventListener('click', event => {
+  if (event.target === ownerModal) {
+    ownerModal.classList.add('hidden');
+  }
+});
+
+document.getElementById('submitCode').addEventListener('click', () => {
+  document.getElementById('codeHint').textContent =
+    'Проверка кода пока не подключена. Для настоящей проверки нужна серверная часть.';
+});
+
+renderPage('vacancies');
